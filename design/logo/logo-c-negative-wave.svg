@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- 稿C「负空间声波」：实心渐变圆 + 白色声波负空间 + 右下三点（AI 正在翻译人话） -->
+  <defs>
+    <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5A6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="110" r="74" fill="url(#gC)"/>
+  <path d="M56 110 q18 -26 36 0 t36 0 t36 0" stroke="#FFFFFF" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <circle cx="176" cy="172" r="9" fill="#0EA5A6"/>
+  <circle cx="198" cy="192" r="6" fill="#6366F1"/>
+  <circle cx="214" cy="206" r="3.5" fill="#38BDF8"/>
+</svg>

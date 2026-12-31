@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120">
+  <!-- 康语字标（组合使用：图标 + 字标 左右排列） -->
+  <text x="0" y="78" font-family="PingFang SC, HarmonyOS Sans SC, Microsoft YaHei, sans-serif" font-size="64" font-weight="700" fill="#1E293B">康语</text>
+  <text x="4" y="108" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="10" fill="#0EA5A6">KANGYU</text>
+</svg>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>康语 · 参赛甘特图 v2 · 第十七届三创赛</title>
+<style>
+  :root {
+    --bg: #F6FBFB;
+    --card: #FFFFFF;
+    --ink: #1E293B;
+    --ink-2: #475569;
+    --ink-3: #94A3B8;
+    --teal: #0EA5A6;
+    --teal-600: #0D8F90;
+    --indigo: #6366F1;
+    --amber: #F59E0B;
+    --slate: #64748B;
+    --line: #E2EFEF;
+    --radius: 16px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+    padding: 40px 24px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 2px rgba(14,165,166,.04), 0 8px 32px rgba(14,165,166,.08);
+    padding: 32px;
+    overflow-x: auto;
+  }
+  header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
+  h1 { font-size: 22px; font-weight: 700; }
+  h1 .dot { color: var(--teal); }
+  .sub { color: var(--ink-2); font-size: 13px; margin-top: 4px; }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0 28px; font-size: 12px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .sw.teal { background: linear-gradient(135deg, var(--teal), #38BDF8); }
+  .sw.indigo { background: linear-gradient(135deg, var(--indigo), #8B5CF6); }
+  .sw.amber { background: linear-gradient(135deg, var(--amber), #FBBF24); }
+  .sw.slate { background: linear-gradient(135deg, #64748B, #94A3B8); }
+  .ms { color: var(--teal-600); font-weight: 700; }
+
+  .chart { min-width: 860px; }
+  .row { display: flex; align-items: stretch; }
+  .row + .row { margin-top: 10px; }
+  .lane-label {
+    width: 210px; flex: none; padding-right: 16px;
+    font-size: 13px; color: var(--ink-2); display: flex; flex-direction: column; justify-content: center;
+  }
+  .lane-label b { color: var(--ink); font-size: 13.5px; }
+  .lane-label small { color: var(--ink-3); font-size: 11px; margin-top: 2px; }
+  .track { flex: 1; position: relative; height: 34px; }
+
+  .gridline { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--line); }
+  .gridline.major { border-left: 1px solid #D7EAEA; }
+  .month-label { position: absolute; top: -20px; transform: translateX(-50%); font-size: 10.5px; color: var(--ink-3); white-space: nowrap; }
+
+  .bar {
+    position: absolute; top: 6px; bottom: 6px; border-radius: 8px;
+    display: flex; align-items: center; padding: 0 10px;
+    font-size: 11.5px; color: #fff; font-weight: 600; white-space: nowrap; overflow: hidden;
+  }
+  .bar.teal { background: linear-gradient(135deg, #0EA5A6, #38BDF8); }
+  .bar.indigo { background: linear-gradient(135deg, #6366F1, #8B5CF6); }
+  .bar.amber { background: linear-gradient(135deg, #F59E0B, #FBBF24); color: #7C4A03; }
+  .bar.slate { background: linear-gradient(135deg, #64748B, #94A3B8); }
+  .bar.ghost { background: #fff; border: 1.5px dashed var(--teal); color: var(--teal-600); }
+
+  .phase-row { display: flex; align-items: center; margin-top: 22px; margin-bottom: 8px; }
+  .phase-row h2 { font-size: 14px; color: var(--teal-600); font-weight: 700; }
+  .phase-row::after { content: ""; flex: 1; height: 1px; background: var(--line); margin-left: 12px; }
+
+  .milestone-track { height: 44px; }
+  .diamond {
+    position: absolute; width: 12px; height: 12px; background: var(--teal-600);
+    transform: translateX(-50%) rotate(45deg); top: 6px; border-radius: 2px;
+    box-shadow: 0 0 0 4px rgba(14,165,166,.15);
+  }
+  .diamond.red { background: #EF4444; box-shadow: 0 0 0 4px rgba(239,68,68,.15); }
+  .ms-label { position: absolute; top: 24px; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; color: var(--ink); white-space: nowrap; text-align: center; }
+  .ms-label small { display: block; font-weight: 400; color: var(--ink-3); }
+
+  footer { margin-top: 20px; font-size: 11.5px; color: var(--ink-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  @media print { body { background: #fff; padding: 0; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1><span class="dot">◈</span> 康语 · 参赛甘特图 <span style="font-weight:400;color:#94A3B8;font-size:14px">v2 · 2026-12-31</span></h1>
+      <div class="sub">第十七届全国大学生电子商务三创赛 · 常规赛（移动电子商务）· 河北科技大学团队</div>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="legend">
+      <span><i class="sw teal"></i>付桂豪（队长·后端·答辩）</span>
+      <span><i class="sw indigo"></i>搭档A（前端）</span>
+      <span><i class="sw amber"></i>搭档B（调研·计划书）</span>
+      <span><i class="sw slate"></i>全员</span>
+      <span class="ms">◆ 关键节点</span>
+    </div>
+
+    <div class="chart">
+      <!-- 时间轴头 -->
+      <div class="row" style="height:24px">
+        <div class="lane-label"></div>
+        <div class="track" id="axisTrack">
+          <span class="month-label" style="left:0.4%">1月</span>
+          <span class="month-label" style="left:14.1%">2月</span>
+          <span class="month-label" style="left:26.4%">3月</span>
+          <span class="month-label" style="left:40.1%">4月</span>
+          <span class="month-label" style="left:53.3%">5月</span>
+          <span class="month-label" style="left:66.9%">6月</span>
+          <span class="month-label" style="left:80.2%">7月</span>
+          <span class="month-label" style="left:93.8%">8月</span>
+        </div>
+      </div>
+
+      <!-- 阶段0 -->
+      <div class="phase-row"><h2>阶段 0 · 立项定稿（12.31–1.5）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>设计系统+技术方案定稿</b><small>文档 01–05 全部更新</small></div>
+        <div class="track" data-grid>
+          <div class="gridline major" style="left:0%"></div>
+          <div class="bar teal" style="left:0%;width:2.2%">设计</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>仓库初始化+材料收集</b><small>脱敏报告 ×10–20</small></div>
+        <div class="track" data-grid>
+          <div class="bar slate" style="left:0%;width:2.2%">全员</div>
+        </div>
+      </div>
+
+      <!-- 阶段1 -->
+      <div class="phase-row"><h2>阶段 1 · 骨架搭建（1.5–1.20）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>后端骨架+数据库</b><small>FastAPI + PostgreSQL</small></div>
+        <div class="track" data-grid>
+          <div class="bar teal" style="left:2.2%;width:6.6%">API</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>前端骨架+设计系统落地</b><small>Next.js + 组件库</small></div>
+        <div class="track" data-grid>
+          <div class="bar indigo" style="left:2.2%;width:6.6%">UI</div>
+        </div>
+      </div>
+
+      <!-- 阶段2 -->
+      <div class="phase-row"><h2>阶段 2 · 核心引擎（1.20–2.10）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>解析流水线</b><small>OCR+LLM+规则校验</small></div>
+        <div class="track" data-grid>
+          <div class="bar teal" style="left:8.8%;width:9.3%">解析</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>报告详情页+趋势图</b><small>ECharts 主题</small></div>
+        <div class="track" data-grid>
+          <div class="bar indigo" style="left:8.8%;width:9.3%">前端</div>
+        </div>
+      </div>
+
+      <!-- 阶段3 -->
+      <div class="phase-row"><h2>阶段 3 · MVP 打磨（2.10–2.28）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>康语解读引擎</b><small>分级+模板+LLM+护栏</small></div>
+        <div class="track" data-grid>
+          <div class="bar teal" style="left:18.1%;width:7.9%">解读</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>家庭空间+分享卡+年度报告</b><small>传播钩子</small></div>
+        <div class="track" data-grid>
+          <div class="bar indigo" style="left:18.1%;width:7.9%">前端</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>内测</b><small>20 家庭</small></div>
+        <div class="track" data-grid>
+          <div class="bar slate" style="left:20.3%;width:6.2%">全员</div>
+        </div>
+      </div>
+
+      <!-- 阶段4 -->
+      <div class="phase-row"><h2>阶段 4 · 校赛（3.1–4.10）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>商业计划书+路演PPT</b><small>模拟答辩 ×3</small></div>
+        <div class="track" data-grid>
+          <div class="bar amber" style="left:26.4%;width:17.6%">计划书</div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="lane-label"><b>demo 打磨+答辩</b><small>60 秒脚本排练</small></div>
+        <div class="track" data-grid>
+          <div class="bar slate" style="left:26.4%;width:17.6%">全员</div>
+        </div>
+      </div>
+
+      <!-- 阶段5 -->
+      <div class="phase-row"><h2>阶段 5 · 省赛（4–6 月，如晋级）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>小程序化+数据补充</b><small>迭代计划书</small></div>
+        <div class="track" data-grid>
+          <div class="bar ghost" style="left:44.1%;width:35.7%">省赛迭代</div>
+        </div>
+      </div>
+
+      <!-- 阶段6 -->
+      <div class="phase-row"><h2>阶段 6 · 国赛（7–8 月，如晋级）</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>国赛总决赛准备</b><small>材料升级</small></div>
+        <div class="track" data-grid>
+          <div class="bar ghost" style="left:80.2%;width:19.8%">国赛</div>
+        </div>
+      </div>
+
+      <!-- 里程碑 -->
+      <div class="phase-row" style="margin-top:28px"><h2>关键节点</h2></div>
+      <div class="row">
+        <div class="lane-label"><b>里程碑</b><small>官方时间</small></div>
+        <div class="track milestone-track" data-grid>
+          <div class="gridline major" style="left:0%"></div>
+          <div class="diamond" style="left:8.8%"></div>
+          <div class="ms-label" style="left:8.8%">1.20 报名截止<small>官网团队报名</small></div>
+          <div class="diamond" style="left:26.4%"></div>
+          <div class="ms-label" style="left:26.4%">3.1 校赛开赛<small>计划书+答辩</small></div>
+          <div class="diamond red" style="left:44.1%"></div>
+          <div class="ms-label" style="left:44.1%">4.10 校赛结束<small>出晋级结果</small></div>
+          <div class="diamond" style="left:80.2%"></div>
+          <div class="ms-label" style="left:80.2%">7 月 国赛<small>总决赛（如晋级）</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>时间轴比例：2026-12-31 → 2027-08-15（227 天）· 比例为示意，以官方通知为准</span>
+    <span>康语 · 把健康翻译成人话</span>
+  </footer>
+</div>
+
+<script>
+  // 为每条泳道补齐月份网格线
+  document.querySelectorAll('[data-grid]').forEach(track => {
+    [0.4, 14.1, 26.4, 40.1, 53.3, 66.9, 80.2, 93.8, 100].forEach(p => {
+      if (track.querySelector('.gridline[style*="left:' + p + '%"]')) return;
+      const el = document.createElement('div');
+      el.className = p === 100 ? 'gridline major' : 'gridline';
+      el.style.left = p + '%';
+      track.appendChild(el);
+    });
+  });
+</script>
+</body>
+</html>

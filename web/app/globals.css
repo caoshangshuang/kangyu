@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* ============================================================
+   康语设计令牌 —— 唯一出处，与《04-设计系统》第二节保持一致
+   清新蓝绿 · 专业信任
+   ============================================================ */
+@theme {
+  /* 品牌色 · 蓝绿 */
+  --color-primary-50: #E6F6F6;
+  --color-primary-100: #CCEDED;
+  --color-primary-200: #99DBDB;
+  --color-primary-300: #66C8C9;
+  --color-primary-400: #33B6B7;
+  --color-primary-500: #0EA5A6;
+  --color-primary-600: #0D8F90;
+  --color-primary-700: #0B7374;
+  --color-primary-800: #086061;
+  --color-primary-900: #064D4E;
+
+  /* 辅助 */
+  --color-sky-accent: #38BDF8;
+
+  /* 中性色 */
+  --color-ink: #1E293B;
+  --color-ink-2: #475569;
+  --color-ink-3: #94A3B8;
+  --color-bg: #F6FBFB;
+  --color-surface: #FFFFFF;
+  --color-line: #E2EFEF;
+
+  /* 语义色 · 异常分级 */
+  --color-normal: #10B981;
+  --color-mild: #F59E0B;
+  --color-high: #F97316;
+  --color-critical: #EF4444;
+
+  /* 几何与质感 */
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgb(14 165 166 / 0.04), 0 4px 16px rgb(14 165 166 / 0.06);
+  --shadow-card-hover: 0 4px 8px rgb(14 165 166 / 0.06), 0 12px 32px rgb(14 165 166 / 0.1);
+}
+
+/* 适老模式：全局 rem 缩放（见 04-设计系统 第九节） */
+:root {
+  --font-scale: 1;
+}
+html {
+  font-size: calc(16px * var(--font-scale, 1));
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 数字专用字体（等宽数字，趋势数值对齐不跳动） */
+.font-num {
+  font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 品牌渐变 */
+.grad-brand {
+  background-image: linear-gradient(135deg, #0ea5a6 0%, #6366f1 100%);
+}
+.grad-text {
+  background-image: linear-gradient(135deg, #0ea5a6 0%, #6366f1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

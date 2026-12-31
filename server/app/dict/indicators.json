@@ -1,0 +1,22 @@
+[
+  {"code": "TC",  "name": "总胆固醇",   "abbr": "TC",    "aliases": ["胆固醇", "CHOL", "总胆固醇TC"], "unit": "mmol/L",   "dept": "心血管内科", "plain": "血液里\u201c油\u201d的总量，过高会慢慢堵血管，是心血管风险的核心指标。", "refs": [{"gender": "any", "min": 2.8, "max": 5.2}]},
+  {"code": "TG",  "name": "甘油三酯",   "abbr": "TG",    "aliases": ["TG", "三酰甘油"], "unit": "mmol/L",   "dept": "心血管内科", "plain": "血液里的中性脂肪，吃得太油太甜最容易把它顶上去，也和脂肪肝相关。", "refs": [{"gender": "any", "min": 0.4, "max": 1.7}]},
+  {"code": "LDL", "name": "低密度脂蛋白", "abbr": "LDL", "aliases": ["低密度脂蛋白胆固醇", "LDL-C", "坏胆固醇"], "unit": "mmol/L", "dept": "心血管内科", "plain": "俗称\u201c坏胆固醇\u201d，是血管斑块的主要原料，越低越好（当然也有下限）。", "refs": [{"gender": "any", "min": 2.1, "max": 3.1}]},
+  {"code": "HDL", "name": "高密度脂蛋白", "abbr": "HDL", "aliases": ["高密度脂蛋白胆固醇", "HDL-C", "好胆固醇"], "unit": "mmol/L", "dept": "心血管内科", "plain": "俗称\u201c好胆固醇\u201d，负责把血管里的垃圾运走，低了反而是坏事。", "refs": [{"gender": "any", "min": 1.0, "max": null}]},
+  {"code": "GLU", "name": "空腹血糖",   "abbr": "GLU",   "aliases": ["血糖", "葡萄糖", "FBG"], "unit": "mmol/L",   "dept": "内分泌科", "plain": "空腹状态下的血糖水平，是糖尿病筛查的第一道门。", "refs": [{"gender": "any", "min": 3.9, "max": 6.1}]},
+  {"code": "HbA1c", "name": "糖化血红蛋白", "abbr": "HbA1c", "aliases": ["糖化", "A1c"], "unit": "%", "dept": "内分泌科", "plain": "反映最近两三个月的平均血糖，比单次血糖更能说明问题。", "refs": [{"gender": "any", "min": 4.0, "max": 6.0}]},
+  {"code": "UA",  "name": "尿酸",       "abbr": "UA",    "aliases": ["血尿酸", "URIC"], "unit": "μmol/L",   "dept": "肾内科", "plain": "嘌呤代谢的产物，长期偏高可能痛风，也和肾脏负担相关。", "refs": [{"gender": "male", "min": 208, "max": 428}, {"gender": "female", "min": 155, "max": 357}]},
+  {"code": "CREA", "name": "肌酐",      "abbr": "CREA",  "aliases": ["血肌酐", "Cr"], "unit": "μmol/L",   "dept": "肾内科", "plain": "肌肉代谢的产物，靠肾脏排出，是看肾功能的核心指标。", "refs": [{"gender": "male", "min": 57, "max": 97}, {"gender": "female", "min": 41, "max": 73}]},
+  {"code": "BUN", "name": "尿素氮",     "abbr": "BUN",   "aliases": ["尿素", "UREA"], "unit": "mmol/L",   "dept": "肾内科", "plain": "蛋白质代谢的终产物，和肌酐一起看肾功能。", "refs": [{"gender": "any", "min": 3.1, "max": 8.0}]},
+  {"code": "ALT", "name": "谷丙转氨酶", "abbr": "ALT",   "aliases": ["丙氨酸氨基转移酶", "GPT"], "unit": "U/L", "dept": "消化内科", "plain": "主要待在肝细胞里，升高常常提示肝脏有损伤或负担，熬夜饮酒也会影响它。", "refs": [{"gender": "any", "min": 9, "max": 50}]},
+  {"code": "AST", "name": "谷草转氨酶", "abbr": "AST",   "aliases": ["天门冬氨酸氨基转移酶", "GOT"], "unit": "U/L", "dept": "消化内科", "plain": "肝细胞和心肌里都有，要和 ALT 一起看才有意义。", "refs": [{"gender": "any", "min": 15, "max": 40}]},
+  {"code": "TSH", "name": "促甲状腺激素", "abbr": "TSH", "aliases": ["甲功TSH"], "unit": "mIU/L", "dept": "内分泌科", "plain": "甲状腺的\u201c总指挥信号\u201d，偏高偏低都提示甲状腺功能异常。", "refs": [{"gender": "any", "min": 0.27, "max": 4.2}]},
+  {"code": "SBP", "name": "收缩压",     "abbr": "SBP",   "aliases": ["高压", "上压"], "unit": "mmHg", "dept": "心血管内科", "plain": "血压的高值，心脏收缩时的压力，是高血压判断的主要依据。", "refs": [{"gender": "any", "min": 90, "max": 139}]},
+  {"code": "DBP", "name": "舒张压",     "abbr": "DBP",   "aliases": ["低压", "下压"], "unit": "mmHg", "dept": "心血管内科", "plain": "血压的低值，心脏舒张时的压力。", "refs": [{"gender": "any", "min": 60, "max": 89}]},
+  {"code": "HGB", "name": "血红蛋白",   "abbr": "HGB",   "aliases": ["血色素", "Hb"], "unit": "g/L", "dept": "血液科", "plain": "血液里负责运氧的蛋白质，偏低就是常说的贫血。", "refs": [{"gender": "male", "min": 130, "max": 175}, {"gender": "female", "min": 115, "max": 150}]},
+  {"code": "WBC", "name": "白细胞",     "abbr": "WBC",   "aliases": ["白细胞计数"], "unit": "10^9/L", "dept": "血液科", "plain": "免疫系统的\u201c兵力\u201d，升高常见于感染炎症，明显异常需进一步排查。", "refs": [{"gender": "any", "min": 3.5, "max": 9.5}]},
+  {"code": "RBC", "name": "红细胞",     "abbr": "RBC",   "aliases": ["红细胞计数"], "unit": "10^12/L", "dept": "血液科", "plain": "血液里运氧的\u201c车队\u201d数量。", "refs": [{"gender": "male", "min": 4.3, "max": 5.8}, {"gender": "female", "min": 3.8, "max": 5.1}]},
+  {"code": "PLT", "name": "血小板",     "abbr": "PLT",   "aliases": ["血小板计数"], "unit": "10^9/L", "dept": "血液科", "plain": "管凝血止血的\u201c工程队\u201d，过高过低都要关注。", "refs": [{"gender": "any", "min": 125, "max": 350}]},
+  {"code": "BMI", "name": "体质指数",   "abbr": "BMI",   "aliases": ["体重指数", "身体质量指数"], "unit": "kg/m²", "dept": "营养科", "plain": "体重和身高的比例，是最常用的胖瘦标尺。", "refs": [{"gender": "any", "min": 18.5, "max": 23.9}]},
+  {"code": "VD",  "name": "维生素D",    "abbr": "VD",    "aliases": ["25羟维生素D", "25-OH-VD"], "unit": "ng/mL", "dept": "内分泌科", "plain": "管钙吸收和免疫力的维生素，现代人普遍偏低。", "refs": [{"gender": "any", "min": 30, "max": 100}]}
+]

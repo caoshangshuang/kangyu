@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <!-- 稿B「波浪气泡」：气泡轮廓上缘本身就是心电波（一笔成形） -->
+  <defs>
+    <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0EA5A6"/>
+      <stop offset="1" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 184 H56
+           Q40 198 38 214 Q37 222 44 222 L90 222 L90 184
+           H204 Q224 184 224 164
+           V76 Q224 56 204 56
+           H154 L143 30 L132 56 L121 82 L110 56 H48
+           Q28 56 28 76 V184 Z"
+        fill="url(#gB)"/>
+</svg>
