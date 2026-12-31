@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import * as echarts from "echarts";
-import { registerKangyuTheme } from "@/lib/echarts-theme";
+import echarts, { registerKangyuTheme, type TrendOption } from "@/lib/echarts-theme";
 import type { TrendPoint } from "@/lib/mock-data";
 
 interface Props {
@@ -31,7 +30,7 @@ export default function TrendChart({ name, unit, points, refMin, refMax }: Props
     const max = Math.max(...values, refMax);
     const pad = (max - min) * 0.15 || 1;
 
-    const option: echarts.EChartsOption = {
+    const option: TrendOption = {
       grid: { left: 52, right: 20, top: 44, bottom: 30 },
       tooltip: {
         trigger: "axis",

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, TrendingDown, TrendingUp } from "lucide-react";
-import TrendChart from "@/components/health/TrendChart";
+import TrendChartLoader from "@/components/health/TrendChartLoader";
 import { TC_TREND } from "@/lib/mock-data";
 
 const INDICATORS = ["总胆固醇", "甘油三酯", "空腹血糖", "尿酸"];
@@ -29,7 +29,7 @@ export default function TrendPage() {
         </div>
 
         <div className="mt-5">
-          <TrendChart
+          <TrendChartLoader
             name={TC_TREND.name}
             unit={TC_TREND.unit}
             points={TC_TREND.points}
